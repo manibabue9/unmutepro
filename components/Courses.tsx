@@ -83,9 +83,9 @@ export default function Courses() {
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#learning-journey" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-6 py-4 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#0A4B8C]">
+                <Link href="/programs/individual" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-6 py-4 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#0A4B8C]">
                   Explore the 7-week journey <ArrowRight size={18} />
-                </a>
+                </Link>
                 <Link href="/assessment" className="inline-flex items-center justify-center rounded-xl border border-[#062B5C]/20 bg-white px-6 py-4 font-extrabold text-[#062B5C]">
                   Check my English level
                 </Link>

@@ -1,5 +1,8 @@
-const GOOGLE_REVIEW_LINK =
+const GOOGLE_WRITE_REVIEW_LINK =
   "https://www.google.com/maps/place//data=!4m3!3m2!1s0x3bcb91aac74d8503:0xb6ae1d7bb701050b!12e1?source=g.page.m.ia._&laa=nmx-review-solicitation-ia2";
+
+const GOOGLE_BUSINESS_PROFILE_LINK =
+  "https://www.google.com/maps?cid=13163481533446546699";
 
 const GOOGLE_PLACE_QUERY =
   "UnmutePro, Subhash Chandra Bose Nagar, Kukatpally, Hyderabad, Telangana 500055";
@@ -62,8 +65,8 @@ export type GoogleReviewsData = {
 const fallbackData: GoogleReviewsData = {
   configured: false,
   displayName: "UnmutePro",
-  googleMapsUri: GOOGLE_REVIEW_LINK,
-  writeReviewUri: GOOGLE_REVIEW_LINK,
+  googleMapsUri: GOOGLE_BUSINESS_PROFILE_LINK,
+  writeReviewUri: GOOGLE_WRITE_REVIEW_LINK,
   reviews: [],
 };
 
@@ -125,7 +128,7 @@ export async function getGoogleReviews(): Promise<GoogleReviewsData> {
     }
 
     const place = (await response.json()) as GooglePlaceResponse;
-    const googleMapsUri = place.googleMapsUri || GOOGLE_REVIEW_LINK;
+    const googleMapsUri = place.googleMapsUri || GOOGLE_BUSINESS_PROFILE_LINK;
     const reviews = (place.reviews ?? [])
       .filter((review) => Boolean(review.text?.text))
       .slice(0, 5)
@@ -146,7 +149,7 @@ export async function getGoogleReviews(): Promise<GoogleReviewsData> {
       rating: place.rating,
       userRatingCount: place.userRatingCount,
       googleMapsUri,
-      writeReviewUri: GOOGLE_REVIEW_LINK,
+      writeReviewUri: GOOGLE_WRITE_REVIEW_LINK,
       reviews,
     };
   } catch (error) {

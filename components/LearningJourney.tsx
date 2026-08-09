@@ -129,7 +129,7 @@ export default function LearningJourney() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#contact" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D97E] px-8 py-4 font-extrabold text-[#062B5C] shadow-lg transition hover:-translate-y-1 hover:bg-[#00C970] sm:w-auto">
-            Book an individual demo <ArrowRight size={18} />
+            Book Demo <ArrowRight size={18} />
           </a>
           <a href="/assessment" className="inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-8 py-4 font-extrabold text-[#062B5C] sm:w-auto">
             Start with the free level check
