@@ -8,7 +8,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "7-Week Communication Programme | Unmute Pro",
+  title: "7-Week Communication Programme",
   description: "Explore Unmute Pro's 7-week, 35-session personalised communication programme for speaking confidence, presentations, interviews and workplace conversations.",
   alternates: { canonical: "/programs/individual" },
 };
@@ -67,3 +67,4 @@ export default function IndividualProgrammePage() {
     </main>
   );
 }
+
