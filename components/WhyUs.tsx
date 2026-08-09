@@ -121,7 +121,7 @@ export default function WhyUs() {
               href="#contact"
               className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#00D97E] px-7 py-4 font-bold text-[#062B5C] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#00C970]"
             >
-              Book Free Demo
+              Book Demo
               <span className="ml-2" aria-hidden="true">
                 →
               </span>

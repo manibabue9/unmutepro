@@ -41,7 +41,7 @@ export default function LeadChatbot() {
 
   return (
     <>
-      <div className="fixed bottom-6 left-6 z-[60] hidden sm:block">
+      <div className="fixed bottom-5 right-5 z-[60] hidden sm:block">
         {open && (
           <section className="mb-3 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl" aria-label="Unmute Assistant">
             <header className="flex items-center justify-between bg-[#062B5C] p-5 text-white"><div><p className="font-extrabold">Unmute Assistant</p><p className="mt-1 text-xs text-blue-100">Tell us your goal. A mentor will respond.</p></div><button onClick={() => setOpen(false)} aria-label="Close assistant"><X/></button></header>
@@ -63,13 +63,14 @@ export default function LeadChatbot() {
             )}
           </section>
         )}
-        <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full bg-[#062B5C] px-5 py-3.5 font-extrabold text-white shadow-xl" aria-expanded={open} aria-label="Open Unmute Assistant"><MessageCircle className="text-[#00D97E]"/><span>Can we help?</span></button>
+        <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full bg-[#062B5C] px-4 py-3 text-sm font-extrabold text-white shadow-xl" aria-expanded={open} aria-label="Open Unmute Assistant"><MessageCircle size={20} className="text-[#00D97E]"/><span>Can we help?</span></button>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-[70] border-t border-slate-200 bg-white/95 px-3 pb-[max(.65rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_28px_rgba(6,43,92,.12)] backdrop-blur sm:hidden" aria-label="Quick actions">
+      <div className="h-[68px] sm:hidden" aria-hidden="true" />
+      <nav className="fixed inset-x-0 bottom-0 z-[70] border-t border-slate-200 bg-white/95 px-2 pb-[max(.45rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-8px_28px_rgba(6,43,92,.12)] backdrop-blur sm:hidden" aria-label="Quick actions">
         <div className="mx-auto grid max-w-md grid-cols-2 gap-2">
-          {isInstitutionPage ? <a href="#institutions" className="flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-3 py-3 text-sm font-extrabold text-white"><GraduationCap size={18}/> Campus proposal</a> : <Link href="/assessment" className="flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-3 py-3 text-sm font-extrabold text-white"><GraduationCap size={18}/> Check my level</Link>}
-          <a href={whatsappHref} className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-3 text-sm font-extrabold text-white"><MessageCircle size={18}/> WhatsApp</a>
+          {isInstitutionPage ? <a href="#institutions" className="flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-3 py-2.5 text-xs font-extrabold text-white"><GraduationCap size={17}/> Campus proposal</a> : <Link href="/assessment" className="flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-3 py-2.5 text-xs font-extrabold text-white"><GraduationCap size={17}/> Check my level</Link>}
+          <a href={whatsappHref} aria-label="Chat with Unmute Pro on WhatsApp" className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2.5 text-xs font-extrabold text-white"><MessageCircle size={17}/> WhatsApp</a>
         </div>
       </nav>
     </>
@@ -83,4 +84,3 @@ function Field({ label, value, onChange, type = "text" }: { label: string; value
 function Select({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (value: string) => void }) {
   return <label className="block text-sm font-bold">{label}<select value={value} onChange={(event) => onChange(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 font-normal">{options.map((option) => <option key={option}>{option}</option>)}</select></label>;
 }
-

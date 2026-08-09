@@ -44,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.unmutepro.com/programs/individual",
+      lastModified: new Date("2026-08-09"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: "https://www.unmutepro.com/blog",
       lastModified: new Date("2026-08-04"),
       changeFrequency: "weekly",
@@ -63,4 +69,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 }
-
