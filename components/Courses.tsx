@@ -83,7 +83,7 @@ export default function Courses() {
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/programs/individual" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-6 py-4 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#0A4B8C]">
+                <Link href="/programs/individual" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#062B5C] px-6 py-4 font-extrabold !text-white transition hover:-translate-y-1 hover:bg-[#0A4B8C]">
                   Explore the 7-week journey <ArrowRight size={18} />
                 </Link>
                 <Link href="/assessment" className="inline-flex items-center justify-center rounded-xl border border-[#062B5C]/20 bg-white px-6 py-4 font-extrabold text-[#062B5C]">
@@ -125,7 +125,7 @@ export default function Courses() {
                 <p className="mt-2 leading-7 text-blue-100">Run as 15 training days across three weeks, or adapt the schedule around departments, attendance and placement dates.</p>
               </div>
 
-              <Link href="/institutions#bootcamp" className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D97E] px-6 py-4 font-extrabold text-[#062B5C] transition hover:-translate-y-1 hover:bg-[#00C970] sm:w-auto">
+              <Link href="/institutions#bootcamp" className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D97E] px-6 py-4 font-extrabold !text-[#062B5C] transition hover:-translate-y-1 hover:bg-[#00C970] sm:w-auto">
                 View the 15-day bootcamp <ArrowRight size={18} />
               </Link>
             </div>

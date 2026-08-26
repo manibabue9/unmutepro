@@ -113,7 +113,6 @@ export default function SalesVideo() {
             type="button"
             onClick={() => setIsOpen(true)}
             className="group relative mx-auto w-full max-w-[350px] overflow-hidden rounded-[2rem] border-[8px] border-white/10 bg-[#031A38] text-left shadow-2xl transition hover:-translate-y-1 hover:border-[#00D97E]/45"
-            aria-label="Unmute Pro Your Silence Ends Here Speak. Be heard. Watch now 48 seconds Sound on"
           >
             <div className="relative aspect-[9/16] overflow-hidden px-7 py-8">
               <div className="absolute -right-16 top-24 h-56 w-56 rounded-full bg-[#00D97E]/30 blur-3xl transition duration-500 group-hover:scale-125" />
@@ -121,7 +120,7 @@ export default function SalesVideo() {
 
               <div className="relative flex h-full flex-col">
                 <div className="inline-flex w-fit items-baseline rounded-2xl bg-white px-4 py-3 text-xl font-black text-[#062B5C] shadow-lg">
-                  Unmute<span className="text-[#00B96B]">Pro</span>
+                  Unmute<span className="text-[#007A4A]">Pro</span>
                 </div>
 
                 <div className="mt-auto">

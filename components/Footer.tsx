@@ -32,7 +32,7 @@ export default function Footer() {
             <h2 className="mt-6 text-2xl font-bold">Your Silence Ends Here.</h2>
             <p className="mt-4 max-w-xl leading-7 text-blue-100">Confidence-focused English communication and interview guidance for students, job seekers and working professionals.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={`https://wa.me/919392209162?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-[#00D97E] px-5 py-3 text-sm font-bold text-[#062B5C] transition hover:-translate-y-1 hover:bg-[#00C970]">Chat on WhatsApp</a>
+              <a href={`https://wa.me/919392209162?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-[#00D97E] px-5 py-3 text-sm font-bold !text-[#062B5C] transition hover:-translate-y-1 hover:bg-[#00C970]">Chat on WhatsApp</a>
               <a href="tel:+919392209162" className="rounded-xl border border-white/20 px-5 py-3 text-sm font-bold transition hover:bg-white/10">+91 93922 09162</a>
             </div>
             <p className="mt-7 text-sm font-semibold text-blue-100">For learner guidance and institutional presentations, contact us directly by WhatsApp or phone.</p>
@@ -62,3 +62,4 @@ export default function Footer() {
     </footer>
   );
 }
+

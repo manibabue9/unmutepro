@@ -25,7 +25,7 @@ export default function EvidenceStories() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
-            <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#00A866]">Proof before promises</p>
+            <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#007A4A]">Proof before promises</p>
             <h2 className="mt-4 text-3xl font-extrabold text-[#062B5C] sm:text-5xl">Make communication progress visible.</h2>
             <p className="mt-5 text-lg leading-8 text-slate-600">We document the behaviours learners practise and the next steps they need. Real success stories are published only with learner or institution consent.</p>
           </div>
@@ -38,7 +38,7 @@ export default function EvidenceStories() {
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#E3FFF2] text-[#008A55]"><Icon size={24} /></span>
               <h3 className="mt-5 text-xl font-extrabold text-[#062B5C]">{title}</h3>
               <ol className="mt-5 space-y-3">
-                {steps.map((step, index) => <li key={step} className="flex gap-3 leading-7 text-slate-600"><span className="font-extrabold text-[#00A866]">0{index + 1}</span><span>{step}</span></li>)}
+                {steps.map((step, index) => <li key={step} className="flex gap-3 leading-7 text-slate-600"><span className="font-extrabold text-[#007A4A]">0{index + 1}</span><span>{step}</span></li>)}
               </ol>
             </article>
           ))}
@@ -60,4 +60,5 @@ export default function EvidenceStories() {
     </section>
   );
 }
+
 

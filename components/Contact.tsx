@@ -58,11 +58,11 @@ export default function Contact() {
             <p className="mt-4 leading-8 text-blue-100">Get practical guidance without pressure. You can speak with us directly or send your details through WhatsApp.</p>
 
             <div className="mt-8 space-y-4">
-              <a href="tel:+919392209162" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15" aria-label="Call our mentor +91 93922 09162">
+              <a href="tel:+919392209162" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#00D97E] text-[#062B5C]"><Phone size={22} /></span>
                 <span><span className="block text-sm text-blue-200">Call our mentor</span><strong className="mt-1 block">+91 93922 09162</strong></span>
               </a>
-              <a href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hello Unmute Pro, I would like to book a demo and know the available timings.")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15" aria-label="WhatsApp support Chat with Unmute Pro">
+              <a href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hello Unmute Pro, I would like to book a demo and know the available timings.")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#00D97E] text-[#062B5C]"><MessageCircle size={22} /></span>
                 <span><span className="block text-sm text-blue-200">WhatsApp support</span><strong className="mt-1 block">Chat with Unmute Pro</strong></span>
               </a>

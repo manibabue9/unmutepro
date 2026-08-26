@@ -175,7 +175,7 @@ export default async function GoogleReviews() {
                 href={data.googleMapsUri}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#00D97E] px-6 py-3.5 font-bold text-[#062B5C] transition hover:-translate-y-1 hover:bg-[#00C970] lg:mt-0"
+                className="mt-6 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#00D97E] px-6 py-3.5 font-bold !text-[#062B5C] transition hover:-translate-y-1 hover:bg-[#00C970] lg:mt-0"
               >
                 See Google reviews
                 <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
