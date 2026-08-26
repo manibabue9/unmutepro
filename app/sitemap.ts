@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const resourceUrls = [
     "unmute-pro-student-level-check-pamphlet.pdf",
-    "unmute-pro-telugu-student-pamphlet.pdf",
     "unmute-pro-college-programme-overview.pdf",
     "unmute-pro-30-day-speaking-confidence-challenge.pdf",
     "unmute-pro-placement-interview-answer-workbook.pdf",
@@ -69,7 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...resourceUrls.map((slug) => ({
       url: `https://www.unmutepro.com/resources/${slug}`,
-      lastModified: new Date(slug === "unmute-pro-student-level-check-pamphlet.pdf" || slug === "unmute-pro-telugu-student-pamphlet.pdf" || slug === "unmute-pro-college-programme-overview.pdf" ? "2026-08-26" : "2026-08-04"),
+      lastModified: new Date(slug === "unmute-pro-student-level-check-pamphlet.pdf" || slug === "unmute-pro-college-programme-overview.pdf" ? "2026-08-26" : "2026-08-04"),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

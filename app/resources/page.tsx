@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, BookOpenCheck, Building2, CalendarCheck2, Download, FileQuestion, Languages, MessageCircleMore, Mic2, NotebookPen, Target, UserRoundCheck } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, Building2, CalendarCheck2, Download, FileQuestion, MessageCircleMore, Mic2, NotebookPen, Target, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -21,14 +21,6 @@ const resources = [
     href: "/resources/unmute-pro-student-level-check-pamphlet.pdf",
     audience: "Students and placement learners",
     Icon: BookOpenCheck,
-    featured: true,
-  },
-  {
-    title: "Telugu Student Level Check Pamphlet",
-    description: "An A4 Telugu guide explaining the Unmute Pro Level Check, student benefits and career-readiness approach.",
-    href: "/resources/unmute-pro-telugu-student-pamphlet.pdf",
-    audience: "Telugu students and families",
-    Icon: Languages,
     featured: true,
   },
   {
