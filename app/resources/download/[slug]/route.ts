@@ -97,10 +97,10 @@ const resources: Record<string, Resource> = {
 };
 
 function escapePdf(text: string) {
-  return text.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  return text.replace(/[^\x20-\x7E]/g, "-").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
-function wrap(text: string, max = 78) {
+function wrap(text: string, max = 84) {
   const words = text.split(/\s+/);
   const lines: string[] = [];
   let line = "";
@@ -112,44 +112,87 @@ function wrap(text: string, max = 78) {
   return lines;
 }
 
+type PdfRow = { kind: "heading" | "line" | "space"; text: string; height: number };
+
 function makePdf(resource: Resource) {
-  const pageLines: string[][] = [[]];
-  const push = (line = "") => {
-    if (pageLines.at(-1)!.length >= 42) pageLines.push([]);
-    pageLines.at(-1)!.push(line);
-  };
-  push("UNMUTE PRO"); push(resource.title); push(resource.subtitle); push("");
+  const rows: PdfRow[] = [];
   for (const section of resource.sections) {
-    push(section.heading);
-    for (const item of section.lines) for (const line of wrap(item)) push(line);
-    push("");
+    rows.push({ kind: "heading", text: section.heading, height: 34 });
+    for (const item of section.lines) {
+      const wrapped = wrap(item);
+      wrapped.forEach((line, index) => rows.push({ kind: "line", text: line, height: index === wrapped.length - 1 ? 22 : 16 }));
+      if (item.includes("___")) rows.push({ kind: "space", text: "", height: 12 });
+      else if (item.endsWith("?")) rows.push({ kind: "space", text: "", height: 26 });
+    }
+    rows.push({ kind: "space", text: "", height: 10 });
   }
-  push("www.unmutepro.com | +91 93922 09162 | unmuteproofficial@gmail.com");
+
+  const pages: PdfRow[][] = [[]];
+  let used = 0;
+  const available = 555;
+  for (const row of rows) {
+    if (used + row.height > available && pages.at(-1)!.length) {
+      pages.push([]);
+      used = 0;
+    }
+    pages.at(-1)!.push(row);
+    used += row.height;
+  }
 
   const objects: string[] = [];
-  const fontId = 3;
   const pagesId = 2;
+  const regularFontId = 3;
+  const boldFontId = 4;
   const pageIds: number[] = [];
   const contentIds: number[] = [];
-  pageLines.forEach(() => { pageIds.push(objects.length + 4); contentIds.push(objects.length + 5); objects.push("", ""); });
-  objects.unshift("<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+  pages.forEach((_, index) => {
+    pageIds.push(5 + index * 2);
+    contentIds.push(6 + index * 2);
+  });
+  objects.push(
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+  );
+  pages.forEach(() => objects.push("", ""));
 
-  pageLines.forEach((lines, index) => {
+  const text = (font: "F1" | "F2", size: number, color: string, x: number, y: number, value: string) =>
+    `BT /${font} ${size} Tf ${color} rg 1 0 0 1 ${x} ${y} Tm (${escapePdf(value)}) Tj ET`;
+
+  pages.forEach((pageRows, index) => {
     const pageId = pageIds[index];
     const contentId = contentIds[index];
-    let y = 790;
-    const commands = ["BT", "/F1 12 Tf"];
-    lines.forEach((line, i) => {
-      const isLogo = i === 0;
-      const isTitle = i === 1;
-      const isHeading = resource.sections.some(s => s.heading === line);
-      commands.push(`${isLogo ? "/F1 22 Tf" : isTitle ? "/F1 18 Tf" : isHeading ? "/F1 14 Tf" : "/F1 10 Tf"}`);
-      commands.push(`1 0 0 1 55 ${y} Tm (${escapePdf(line)}) Tj`);
-      y -= isLogo ? 32 : isTitle ? 28 : isHeading ? 22 : 16;
-    });
-    commands.push("ET");
+    const commands = [
+      "q 0.024 0.169 0.361 rg 0 724 595 118 re f Q",
+      "q 0 0.851 0.494 rg 0 716 595 8 re f Q",
+      text("F2", 22, "1 1 1", 45, 802, "Unmute"),
+      text("F2", 22, "0 0.851 0.494", 128, 802, "Pro"),
+      text("F1", 8.5, "0.77 0.86 0.95", 45, 786, "COMMUNICATION  |  CONFIDENCE  |  CAREER READINESS"),
+      text("F2", 19, "1 1 1", 45, 757, resource.title),
+      text("F1", 10, "0.84 0.91 0.98", 45, 738, resource.subtitle),
+    ];
+    let y = 686;
+    for (const row of pageRows) {
+      if (row.kind === "heading") {
+        commands.push(`q 0.925 0.984 0.957 rg 40 ${y - 8} 515 27 re f Q`);
+        commands.push(`q 0 0.663 0.4 rg 40 ${y - 8} 5 27 re f Q`);
+        commands.push(text("F2", 12, "0.024 0.169 0.361", 55, y, row.text));
+      } else if (row.kind === "line") {
+        commands.push("q 0 0.663 0.4 rg 50 " + (y + 2) + " 4 4 re f Q");
+        commands.push(text("F1", 10, "0.20 0.25 0.32", 63, y, row.text));
+        if (row.text.includes("___")) commands.push(`q 0.75 0.79 0.84 RG 63 ${y - 5} m 540 ${y - 5} l S Q`);
+      } else if (row.height >= 20) {
+        commands.push(`q 0.82 0.85 0.89 RG 63 ${y - 4} m 540 ${y - 4} l S 63 ${y - 16} m 540 ${y - 16} l S Q`);
+      }
+      y -= row.height;
+    }
+    commands.push("q 0.024 0.169 0.361 RG 40 52 m 555 52 l S Q");
+    commands.push(text("F2", 8.5, "0.024 0.169 0.361", 40, 35, "UNMUTE PRO"));
+    commands.push(text("F1", 8, "0.32 0.38 0.46", 122, 35, "www.unmutepro.com  |  +91 93922 09162  |  unmuteproofficial@gmail.com"));
+    commands.push(text("F2", 8.5, "0 0.663 0.4", 520, 35, `${index + 1}/${pages.length}`));
     const stream = commands.join("\n");
-    objects[pageId - 1] = `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`;
+    objects[pageId - 1] = `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${regularFontId} 0 R /F2 ${boldFontId} 0 R >> >> /Contents ${contentId} 0 R >>`;
     objects[contentId - 1] = `<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}\nendstream`;
   });
   objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
