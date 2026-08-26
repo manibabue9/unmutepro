@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, BookOpenCheck, Building2, CalendarCheck2, Download, FileQuestion, MessageCircleMore, Mic2, NotebookPen, Target, UserRoundCheck } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, Building2, CalendarCheck2, Download, FileQuestion, FolderKanban, MessageCircleMore, Mic2, NotebookPen, Target, UserRoundCheck, UsersRound } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -89,6 +89,27 @@ const resources = [
     href: "/resources/download/vocabulary-builder-tracker",
     audience: "Spoken English",
     Icon: NotebookPen,
+  },
+  {
+    title: "Weekly Speaking Practice Planner",
+    description: "Plan five focused speaking sessions, record evidence and review clarity, confidence and completion each week.",
+    href: "/resources/download/weekly-speaking-practice-planner",
+    audience: "Confidence building",
+    Icon: CalendarCheck2,
+  },
+  {
+    title: "Group Discussion Phrase Bank",
+    description: "Useful phrases to enter a discussion, build on ideas, disagree respectfully and summarise a group conversation.",
+    href: "/resources/download/group-discussion-phrase-bank",
+    audience: "Campus placements",
+    Icon: UsersRound,
+  },
+  {
+    title: "Project Presentation Planner",
+    description: "Turn a technical or academic project into a clear problem, approach, contribution, result and learning story.",
+    href: "/resources/download/project-presentation-planner",
+    audience: "B.Tech and MBA learners",
+    Icon: FolderKanban,
   },
 ];
 

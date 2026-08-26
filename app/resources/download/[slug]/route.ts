@@ -56,6 +56,44 @@ const resources: Record<string, Resource> = {
       { heading: "Weekly Tracker", lines: Array.from({ length: 20 }, (_, i) => `${i + 1}. Word: __________ Meaning: __________ Sentence: ______________________________`) },
     ],
   },
+  "weekly-speaking-practice-planner": {
+    title: "Weekly Speaking Practice Planner",
+    subtitle: "Five short sessions to build visible communication progress",
+    sections: [
+      { heading: "Set Your Weekly Goal", lines: ["This week I want to improve: ______________________________", "My most important real-world situation is: ______________________________", "I will practise for ______ minutes on ______ days."] },
+      { heading: "Session 1 - Baseline", lines: ["Record a 60-second response without restarting.", "Topic: Introduce yourself and explain your current goal.", "Notice: starting speed, repeated words, idea completion and voice energy."] },
+      { heading: "Session 2 - Structure", lines: ["Answer one question using Point - Reason - Example - Close.", "Question: ________________________________________________", "One improvement I noticed: ________________________________________________"] },
+      { heading: "Session 3 - Professional Situation", lines: ["Practise asking for clarification, giving an update or disagreeing respectfully.", "Situation: ________________________________________________", "Useful phrase I used: ________________________________________________"] },
+      { heading: "Session 4 - Career Practice", lines: ["Choose an interview, group discussion or presentation task.", "Record two attempts. Change only one behaviour in the second attempt.", "Behaviour changed: ________________________________________________"] },
+      { heading: "Session 5 - Review", lines: ["Compare your final recording with Session 1.", "Score 1-5: Confidence ___ Clarity ___ Structure ___ Completion ___", "What improved: ________________________________________________", "Next week's priority: ________________________________________________"] },
+    ],
+  },
+  "group-discussion-phrase-bank": {
+    title: "Group Discussion Phrase Bank",
+    subtitle: "Enter, contribute, disagree and summarise with confidence",
+    sections: [
+      { heading: "Enter the Discussion", lines: ["I would like to add one point.", "Building on that idea, I think...", "A useful way to look at this is...", "May I bring another perspective to the discussion?"] },
+      { heading: "Explain Your Point", lines: ["My main point is...", "The reason this matters is...", "For example...", "So, the practical implication is..."] },
+      { heading: "Agree and Build", lines: ["I agree with that point, especially because...", "That is useful, and I would add...", "Your example connects with another issue..."] },
+      { heading: "Disagree Respectfully", lines: ["I understand that view, but I see it differently.", "That may be true in some cases; however...", "Could we also consider...", "I agree with the goal, though I suggest a different approach."] },
+      { heading: "Clarify and Include Others", lines: ["Could you explain what you mean by...?", "May we hear another perspective?", "We have discussed the benefits; should we consider the risks?", "Let us connect these two ideas."] },
+      { heading: "Summarise", lines: ["We seem to agree on three main points...", "The discussion has highlighted both benefits and concerns.", "A balanced conclusion would be...", "Our practical recommendation is..."] },
+      { heading: "Practice Rule", lines: ["Use the phrases to support real ideas, not to sound memorised.", "Aim for two or three relevant contributions.", "Listen, take a short note and connect your point to the discussion."] },
+    ],
+  },
+  "project-presentation-planner": {
+    title: "Project Presentation Planner",
+    subtitle: "Explain your academic or technical work as a clear professional story",
+    sections: [
+      { heading: "1. Problem", lines: ["What problem did the project address?", "Who experienced the problem?", "Why was it worth solving?"] },
+      { heading: "2. Approach", lines: ["What solution or method did the team choose?", "Why was this approach selected?", "Which tools, data or frameworks were used?"] },
+      { heading: "3. Your Contribution", lines: ["What exactly did you own or complete?", "Which decision did you influence?", "How did you collaborate with the team?"] },
+      { heading: "4. Challenge and Response", lines: ["What difficulty occurred?", "How did you investigate or respond?", "What changed after your action?"] },
+      { heading: "5. Result", lines: ["What worked?", "What evidence or output can you show?", "Avoid invented numbers; describe the result accurately."] },
+      { heading: "6. Learning and Next Step", lines: ["What did you learn technically and professionally?", "What would you improve in the next version?", "How is this experience relevant to the role or audience?"] },
+      { heading: "90-Second Practice", lines: ["Problem: 15 seconds", "Approach: 20 seconds", "Your contribution: 25 seconds", "Result and learning: 20 seconds", "Close: 10 seconds", "Record, review and remove unnecessary jargon."] },
+    ],
+  },
 };
 
 function escapePdf(text: string) {
@@ -138,3 +176,4 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     },
   });
 }
+

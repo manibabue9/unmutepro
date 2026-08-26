@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogUrls = [
+    "professional-email-writing-students",
+    "mba-case-analysis-presentation",
+    "recover-when-mind-goes-blank-speaking",
     "communication-readiness-beyond-grammar",
     "btech-project-explanation-framework",
     "college-communication-baseline-guide",
@@ -62,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...blogUrls.map((slug) => ({
       url: `https://www.unmutepro.com/blog/${slug}`,
-      lastModified: new Date(slug === "communication-readiness-beyond-grammar" || slug === "btech-project-explanation-framework" || slug === "college-communication-baseline-guide" ? "2026-08-26" : slug === "group-discussion-tips-college-students" || slug === "presentation-skills-for-college-students" || slug === "communication-skills-training-colleges" ? "2026-08-04" : "2026-08-01"),
+      lastModified: new Date(slug === "professional-email-writing-students" || slug === "mba-case-analysis-presentation" || slug === "recover-when-mind-goes-blank-speaking" ? "2026-08-27" : slug === "communication-readiness-beyond-grammar" || slug === "btech-project-explanation-framework" || slug === "college-communication-baseline-guide" ? "2026-08-26" : slug === "group-discussion-tips-college-students" || slug === "presentation-skills-for-college-students" || slug === "communication-skills-training-colleges" ? "2026-08-04" : "2026-08-01"),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, ClipboardCheck, Cpu, MessageCircleMore, Mic2, Presentation, Sparkles, Target, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, ClipboardCheck, Cpu, MailCheck, MessageCircleMore, Mic2, Presentation, Sparkles, Target, UsersRound } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -15,6 +15,36 @@ export const metadata: Metadata = {
 };
 
 const posts = [
+  {
+    title: "How to Write Professional Emails That Get Clear Responses",
+    description: "Use a practical subject, context, purpose and action structure for requests, updates and professional follow-ups.",
+    href: "/blog/professional-email-writing-students",
+    category: "Workplace Communication",
+    readingTime: "8 min read",
+    published: "August 27, 2026",
+    Icon: MailCheck,
+    featured: true,
+  },
+  {
+    title: "How MBA Students Can Present a Case Analysis Clearly",
+    description: "Turn analysis into a recommendation supported by evidence, alternatives, risks and a practical next step.",
+    href: "/blog/mba-case-analysis-presentation",
+    category: "MBA Career Communication",
+    readingTime: "9 min read",
+    published: "August 27, 2026",
+    Icon: Presentation,
+    featured: true,
+  },
+  {
+    title: "What to Do When Your Mind Goes Blank While Speaking",
+    description: "Use pause, reset and simple response structures to recover calmly during interviews, presentations and discussions.",
+    href: "/blog/recover-when-mind-goes-blank-speaking",
+    category: "Speaking Confidence",
+    readingTime: "7 min read",
+    published: "August 27, 2026",
+    Icon: MessageCircleMore,
+    featured: true,
+  },
   {
     title: "Communication Readiness Is More Than Correct Grammar",
     description: "Understand the observable behaviours students need to explain ideas, respond under pressure and complete professional conversations.",

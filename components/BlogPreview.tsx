@@ -1,10 +1,10 @@
-import { ArrowRight, BriefcaseBusiness, Cpu, MessagesSquare } from "lucide-react";
+import { ArrowRight, MailCheck, MessagesSquare, UsersRound } from "lucide-react";
 import Link from "next/link";
 
 const articles = [
-  { icon: MessagesSquare, category: "Communication Readiness", title: "Communication Readiness Is More Than Correct Grammar", description: "See which observable behaviours students need for interviews, presentations and early-career conversations.", href: "/blog/communication-readiness-beyond-grammar" },
-  { icon: Cpu, category: "B.Tech Career Communication", title: "How B.Tech Students Can Explain a Project Clearly", description: "Use a five-part framework to explain technical work, decisions, difficulties and impact without unnecessary jargon.", href: "/blog/btech-project-explanation-framework" },
-  { icon: BriefcaseBusiness, category: "For Colleges", title: "What Colleges Should Measure Before Communication Training", description: "Build a responsible baseline that identifies gaps, prioritises support and makes post-training comparison fair.", href: "/blog/college-communication-baseline-guide" },
+  { icon: MailCheck, category: "Workplace Communication", title: "How to Write Professional Emails That Get Clear Responses", description: "Use a practical subject-purpose-action structure for requests, updates and follow-ups.", href: "/blog/professional-email-writing-students" },
+  { icon: UsersRound, category: "MBA Career Communication", title: "How MBA Students Can Present a Case Analysis Clearly", description: "Turn analysis into a concise recommendation supported by evidence, risks and next steps.", href: "/blog/mba-case-analysis-presentation" },
+  { icon: MessagesSquare, category: "Speaking Confidence", title: "What to Do When Your Mind Goes Blank While Speaking", description: "Use pause, reset and structure techniques to recover calmly in interviews and presentations.", href: "/blog/recover-when-mind-goes-blank-speaking" },
 ];
 
 export default function BlogPreview() {
@@ -32,7 +32,7 @@ export default function BlogPreview() {
           })}
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center sm:flex-row sm:text-left">
-          <p className="font-semibold text-[#062B5C]">Prefer a workbook or printable guide? Explore the free English, Telugu and college downloads.</p>
+          <p className="font-semibold text-[#062B5C]">Prefer a workbook or printable guide? Explore free learner and college downloads.</p>
           <Link href="/resources" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#062B5C] px-5 py-3 font-bold !text-white">View downloads<ArrowRight size={18} /></Link>
         </div>
       </div>
