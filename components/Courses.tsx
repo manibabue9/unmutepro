@@ -44,7 +44,7 @@ export default function Courses() {
             <span className="mt-2 block text-[#00A866]">or an entire campus.</span>
           </h2>
           <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-            Both programmes are built around active speaking, real situations and mentor feedback—not passive grammar lectures.
+            Both programmes are built around active speaking, real situations and mentor feedback-not passive grammar lectures.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function Courses() {
                 </span>
               </div>
 
-              <p className="mt-8 text-sm font-extrabold uppercase tracking-[0.16em] text-[#008A55]">Individual confidence programme</p>
+              <p className="mt-8 text-sm font-extrabold uppercase tracking-[0.16em] text-[#007A4A]">Individual confidence programme</p>
               <h3 className="mt-3 text-3xl font-extrabold text-[#062B5C] sm:text-4xl">Speak with Confidence</h3>
               <p className="mt-4 text-lg leading-8 text-slate-600">
                 A personalised journey for students, job seekers and early professionals who want to speak clearly without hesitation.
@@ -153,3 +153,4 @@ export default function Courses() {
     </section>
   );
 }
+

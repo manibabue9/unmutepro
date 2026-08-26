@@ -34,7 +34,7 @@ export default function Hero() {
             </Link>
             <Link href="/institutions" className="group rounded-2xl bg-[#062B5C] p-4 text-white shadow-lg shadow-slate-300 transition hover:-translate-y-1 sm:p-5">
               <span className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#00D97E] sm:text-sm"><Building2 size={19} /> I represent a college</span>
-              <span className="mt-2 flex items-center justify-between text-lg font-extrabold sm:text-xl">Explore campus programmes <ArrowRight className="shrink-0 transition group-hover:translate-x-1" /></span>
+              <span className="mt-2 flex items-center justify-between text-lg font-extrabold text-white sm:text-xl">Explore campus programmes <ArrowRight className="shrink-0 transition group-hover:translate-x-1" /></span>
             </Link>
           </div>
 
@@ -67,3 +67,4 @@ export default function Hero() {
     </section>
   );
 }
+

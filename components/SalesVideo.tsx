@@ -72,11 +72,11 @@ export default function SalesVideo() {
             </span>
 
             <h2 className="mt-6 max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-              Two paths to confident communication—in under a minute.
+              Two paths to confident communication-in under a minute.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
               Meet the 7-week journey for individual learners and the 15-day
-              communication bootcamp for colleges—both built around practical
+              communication bootcamp for colleges-both built around practical
               speaking, mentor feedback and career readiness.
             </p>
 
@@ -113,7 +113,7 @@ export default function SalesVideo() {
             type="button"
             onClick={() => setIsOpen(true)}
             className="group relative mx-auto w-full max-w-[350px] overflow-hidden rounded-[2rem] border-[8px] border-white/10 bg-[#031A38] text-left shadow-2xl transition hover:-translate-y-1 hover:border-[#00D97E]/45"
-            aria-label="Play the Unmute Pro 48-second introduction video"
+            aria-label="Unmute Pro Your Silence Ends Here Speak. Be heard. Watch now 48 seconds Sound on"
           >
             <div className="relative aspect-[9/16] overflow-hidden px-7 py-8">
               <div className="absolute -right-16 top-24 h-56 w-56 rounded-full bg-[#00D97E]/30 blur-3xl transition duration-500 group-hover:scale-125" />
@@ -202,3 +202,4 @@ export default function SalesVideo() {
     </>
   );
 }
+

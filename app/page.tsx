@@ -8,6 +8,7 @@ import GoogleReviews from "@/components/GoogleReviews";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import BlogPreview from "@/components/BlogPreview";
 
 export const dynamic = "force-dynamic";
 
@@ -21,9 +22,11 @@ export default function Home() {
       <Courses />
       <EvidenceStories />
       <SalesVideo />
+      <BlogPreview />
       <FAQ />
       <Contact />
       <Footer />
     </main>
   );
 }
+

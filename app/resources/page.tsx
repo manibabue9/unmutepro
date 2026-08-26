@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, Building2, CalendarCheck2, Download, FileQuestion, MessageCircleMore, Mic2, NotebookPen, Target, UserRoundCheck } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, Building2, CalendarCheck2, Download, FileQuestion, Languages, MessageCircleMore, Mic2, NotebookPen, Target, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -15,6 +15,30 @@ export const metadata: Metadata = {
 };
 
 const resources = [
+  {
+    title: "Student Communication Level Check Pamphlet",
+    description: "Understand Communication Readiness, Confidence Index and the common-core B.Tech and MBA assessment pathways.",
+    href: "/resources/unmute-pro-student-level-check-pamphlet.pdf",
+    audience: "Students and placement learners",
+    Icon: BookOpenCheck,
+    featured: true,
+  },
+  {
+    title: "Telugu Student Level Check Pamphlet",
+    description: "An A4 Telugu guide explaining the Unmute Pro Level Check, student benefits and career-readiness approach.",
+    href: "/resources/unmute-pro-telugu-student-pamphlet.pdf",
+    audience: "Telugu students and families",
+    Icon: Languages,
+    featured: true,
+  },
+  {
+    title: "Unmute Pro College Programme Overview",
+    description: "A concise institutional guide to Assess, Identify Gaps, Train, Practice and Measure Improvement.",
+    href: "/resources/unmute-pro-college-programme-overview.pdf",
+    audience: "Principals, HODs and TPOs",
+    Icon: Building2,
+    featured: true,
+  },
   {
     title: "30-Day Speaking Confidence Challenge",
     description: "A structured month of short speaking tasks for fluency, clarity, group discussions, presentations and interviews.",
@@ -118,4 +142,5 @@ export default function ResourcesPage() {
     </main>
   );
 }
+
 

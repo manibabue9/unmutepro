@@ -183,7 +183,7 @@ export default async function GoogleReviews() {
             </div>
         )}
 
-        <div className="mt-7 flex flex-col gap-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>
             {hasReviews
               ? "Reviews shown above are selected by Google Maps and ordered by relevance. Google checks for and removes fake content when it is identified."
@@ -200,7 +200,7 @@ export default async function GoogleReviews() {
               href={data.writeReviewUri}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-[#007D4B] hover:text-[#062B5C]"
+              className="inline-flex items-center gap-1.5 font-bold text-[#006B40] hover:text-[#062B5C]"
             >
               Share your experience
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -211,3 +211,4 @@ export default async function GoogleReviews() {
     </section>
   );
 }
+

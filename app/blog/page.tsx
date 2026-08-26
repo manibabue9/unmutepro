@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, MessageCircleMore, Mic2, Presentation, Sparkles, Target, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, ClipboardCheck, Cpu, MessageCircleMore, Mic2, Presentation, Sparkles, Target, UsersRound } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -15,6 +15,36 @@ export const metadata: Metadata = {
 };
 
 const posts = [
+  {
+    title: "Communication Readiness Is More Than Correct Grammar",
+    description: "Understand the observable behaviours students need to explain ideas, respond under pressure and complete professional conversations.",
+    href: "/blog/communication-readiness-beyond-grammar",
+    category: "Communication Readiness",
+    readingTime: "6 min read",
+    published: "August 26, 2026",
+    Icon: MessageCircleMore,
+    featured: true,
+  },
+  {
+    title: "How B.Tech Students Can Explain a Project Clearly",
+    description: "Use a five-part framework to explain technical work, decisions, difficulties and impact without unnecessary jargon.",
+    href: "/blog/btech-project-explanation-framework",
+    category: "B.Tech Career Communication",
+    readingTime: "7 min read",
+    published: "August 26, 2026",
+    Icon: Cpu,
+    featured: true,
+  },
+  {
+    title: "What Colleges Should Measure Before Communication Training",
+    description: "Build a responsible baseline that helps TPOs and HODs identify gaps, prioritise support and compare improvement fairly.",
+    href: "/blog/college-communication-baseline-guide",
+    category: "For Colleges",
+    readingTime: "8 min read",
+    published: "August 26, 2026",
+    Icon: ClipboardCheck,
+    featured: true,
+  },
   {
     title: "How to Speak in a Group Discussion: A Student Guide",
     description: "Learn how to enter a discussion, structure your point, disagree respectfully and make a strong final contribution.",
@@ -134,4 +164,5 @@ export default function BlogPage() {
     </main>
   );
 }
+
 
